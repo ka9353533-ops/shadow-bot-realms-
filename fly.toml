@@ -1,0 +1,21 @@
+[app]
+name = "shadow-realms-bot"
+primary_region = "sin"  # Singapore — closest to most users
+
+[build]
+dockerfile = "Dockerfile"
+
+[env]
+LOG_LEVEL = "info"
+
+# No HTTP service needed for a Discord bot
+# This runs as a worker process
+[[services]]
+  internal_port = 3000
+  protocol = "tcp"
+
+  [[services.tcp_checks]]
+    grace_period = "30s"
+    interval = "15s"
+    restart_limit = 0
+    timeout = "2s"
